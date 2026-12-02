@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function Resume() {
   return (
-    <section className="container" style={{ padding: "60px 0" }}>
+    <section className="container" style={{ padding: "clamp(16px, 5vw, 60px) 0" }}>
       <motion.div
         className="card"
         initial={{ opacity: 0, y: 40 }}
@@ -12,7 +12,7 @@ export default function Resume() {
         style={{
           background: "#0b0b0b",
           borderRadius: 16,
-          padding: "40px 30px",
+          padding: "clamp(20px, 5vw, 40px) clamp(14px, 4vw, 30px)",
           color: "#e5e5e5",
           boxShadow: "0 0 25px rgba(0, 153, 255, 0.1)",
         }}
@@ -47,7 +47,7 @@ export default function Resume() {
             flexWrap: "wrap",
             gap: 20,
             background: "rgba(255,255,255,0.03)",
-            padding: "24px 20px",
+            padding: "clamp(14px, 4vw, 24px) clamp(12px, 4vw, 20px)",
             borderRadius: 12,
           }}
         >
@@ -100,7 +100,7 @@ export default function Resume() {
             marginTop: 40,
             border: "1px solid rgba(255,255,255,0.1)",
             borderRadius: 12,
-            padding: "20px 24px",
+            padding: "clamp(14px, 4vw, 20px) clamp(14px, 4vw, 24px)",
             background: "rgba(255,255,255,0.03)",
           }}
         >
@@ -134,7 +134,7 @@ export default function Resume() {
             marginTop: 40,
             border: "1px solid rgba(255,255,255,0.1)",
             borderRadius: 12,
-            padding: "20px 24px",
+            padding: "clamp(14px, 4vw, 20px) clamp(14px, 4vw, 24px)",
             background: "rgba(255,255,255,0.03)",
           }}
         >
@@ -283,7 +283,8 @@ export default function Resume() {
           style={{
             display: "flex",
             justifyContent: "center",
-            gap: 30,
+            flexWrap: "wrap",
+            gap: "12px 30px",
             marginTop: 40,
           }}
         >
@@ -331,6 +332,7 @@ export default function Resume() {
             type="application/pdf"
             width="100%"
             height="650px"
+            style={{ display: "block", maxHeight: "75vh" }}
           >
             <p style={{ padding: "20px", color: "#4e3f3f" }}>
               PDF preview not supported.{" "}

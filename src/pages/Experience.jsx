@@ -298,21 +298,35 @@ const styles = `
 
   /* Responsive */
   @media (max-width: 768px) {
+    .exp-root {
+      padding: 3rem 0.9rem 3rem;
+    }
+    .exp-header-wrap {
+      margin-bottom: 2.5rem;
+    }
+    .exp-title {
+      font-size: 2.1rem;
+    }
     .timeline-spine {
-      left: 22px;
+      left: 12px;
     }
     .timeline-item.left,
     .timeline-item.right {
       justify-content: flex-start;
-      padding-left: 55px;
+      padding-left: 34px;
       padding-right: 0;
+      margin-bottom: 2rem;
     }
     .timeline-node {
-      left: 22px;
+      left: 12px;
     }
     .connector { display: none; }
     .timeline-card {
       max-width: 100%;
+      padding: 1.4rem 1.2rem;
+    }
+    .card-role {
+      font-size: 1.1rem;
     }
   }
 `;

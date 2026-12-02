@@ -185,12 +185,15 @@ export default function Home() {
           whileHover={{ scale: 1.05 }}
           style={{
             display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
             alignItems: 'center',
-            gap: '12px',
+            gap: '8px 12px',
+            maxWidth: '100%',
             background: 'linear-gradient(135deg, rgba(99,102,241,0.12), rgba(168,85,247,0.12))',
             border: '1px solid rgba(139,92,246,0.35)',
             borderRadius: '50px',
-            padding: '12px 28px',
+            padding: '12px clamp(16px, 5vw, 28px)',
             backdropFilter: 'blur(12px)',
             boxShadow: '0 4px 24px rgba(139,92,246,0.15)',
           }}

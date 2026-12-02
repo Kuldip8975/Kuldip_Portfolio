@@ -1,0 +1,175 @@
+/* =========================================================
+   Responsive layer — navbar + mobile fixes for every page.
+   Imported last in main.jsx so it wins over page styles.
+   ========================================================= */
+
+/* Safety net: nothing should cause sideways scrolling on phones.
+   `clip` (unlike `hidden`) keeps the sticky navbar working. */
+.app { overflow-x: clip; }
+img { max-width: 100%; }
+
+/* ---------------- Navbar ---------------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.site-nav-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.site-nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex-grow: 1;
+}
+.site-nav-burger {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+.site-nav-mobile {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4.5rem;
+  overflow-y: auto;
+  z-index: 9999;
+}
+.site-nav-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+  line-height: 1;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+.site-nav-mobile-link {
+  color: #fff;
+  text-decoration: none;
+  padding: 1rem 0;
+  width: 100%;
+  text-align: center;
+  font-size: 17px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.site-nav-mobile-link.active { color: var(--accent-2, #00b4ff); font-weight: 600; }
+
+/* Eight links need ~1100px; below that switch to the hamburger */
+@media (max-width: 1100px) {
+  .site-nav-links { display: none; }
+  .site-nav-burger { display: block; }
+  .site-nav { padding: 0.75rem 1.25rem; }
+}
+
+/* ---------------- Global containers ---------------- */
+@media (max-width: 600px) {
+  .container { padding: 0 14px; margin: 16px auto; }
+}
+
+/* ---------------- Home ---------------- */
+.info-card p { overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+  /* The typing animation needs one long unbroken line — let it wrap instead */
+  .typing-effect {
+    white-space: normal;
+    animation: none;
+    border-right: none;
+    padding-right: 0;
+    font-size: 1.05rem;
+  }
+  .home-info { gap: 1rem; }
+  .profession-tags { gap: 0.6rem; }
+  .profession-tag { padding: 0.5rem 1rem; font-size: 0.85rem; }
+  .info-cards { margin-top: 1rem; gap: 1rem; }
+  .info-card { padding: 1.1rem; }
+  .quick-links { margin-top: 2.5rem; gap: 1.2rem; }
+  .quick-links-title { font-size: 1.5rem; margin: 0; }
+}
+
+@media (max-width: 380px) {
+  .home-title { font-size: 1.7rem; }
+  .photo-frame { width: 210px; height: 210px; }
+  .photo-ring { width: 245px; height: 245px; }
+}
+
+/* ---------------- Skills ---------------- */
+.skills-container .skills-stage {
+  width: 100%;
+  height: 550px;
+}
+.skills-container .skill-circle {
+  width: 110px;
+  height: 110px;
+  text-align: center;
+}
+.skills-container .skill-circle img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+.skills-container .skill-circle span {
+  font-size: 13px;
+  line-height: 1.1;
+  padding: 0 4px;
+}
+.skill-box { max-width: 100%; }
+
+@media (max-width: 768px) {
+  .skills-container { padding: 0 14px 40px; }
+  .skills-container .skills-header { margin: 16px 0 12px; max-width: 100%; }
+  .skills-container .skills-stage { height: 620px; }
+  .skills-container .skill-circle { width: 66px; height: 66px; }
+  .skills-container .skill-circle img { width: 28px; height: 28px; margin-bottom: 2px; }
+  .skills-container .skill-circle span { font-size: 9px; }
+  .skills-table { margin-top: 24px; gap: 20px; }
+  .skills-row { gap: 16px; }
+  .skill-box { width: 100%; }
+}
+
+/* ---------------- About ---------------- */
+.about-edu-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.about-edu-card > svg { flex-shrink: 0; }
+
+@media (max-width: 600px) {
+  .about-edu-card { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .about-card p { font-size: 1rem !important; }
+}
+
+/* ---------------- Contact ---------------- */
+@media (max-width: 600px) {
+  .contact-section { padding: 1rem 1rem 3rem; }
+  .contact-section .contact-title { font-size: 1.8rem; }
+  .contact-section .contact-subtitle { font-size: 1rem; }
+  .contact-links { gap: 10px; }
+  .contact-section .social-icon { width: 46px; height: 46px; padding: 7px; }
+}

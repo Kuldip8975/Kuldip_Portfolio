@@ -22,6 +22,7 @@ const AboutMe = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.8 }}
+        className="about-card"
         style={{
           width: "100%",
           maxWidth: "1100px",
@@ -29,7 +30,7 @@ const AboutMe = () => {
           marginTop: "1rem",
           lineHeight: 1.8,
           background: "rgba(255,255,255,0.04)",
-          padding: "3rem 3.5rem",
+          padding: "clamp(1.5rem, 5vw, 3rem) clamp(1.1rem, 5vw, 3.5rem)",
           borderRadius: "18px",
           boxShadow: "0 0 25px rgba(0,255,200,0.08)",
           backdropFilter: "blur(10px)",
@@ -38,7 +39,7 @@ const AboutMe = () => {
         {/* --- Header --- */}
         <h2
           style={{
-            fontSize: "1.9rem",
+            fontSize: "clamp(1.5rem, 5vw, 1.9rem)",
             marginBottom: "1.2rem",
             background: "linear-gradient(90deg, var(--accent), var(--accent-2))",
             WebkitBackgroundClip: "text",
@@ -121,15 +122,13 @@ const AboutMe = () => {
                 boxShadow: "0 0 25px rgba(0,255,200,0.15)",
               }}
               transition={{ duration: 0.3 }}
+              className="about-edu-card"
               style={{
                 background: "rgba(255,255,255,0.05)",
                 borderRadius: "14px",
-                padding: "1.5rem 2rem",
+                padding: "clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 2rem)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 boxShadow: "0 0 15px rgba(0,255,200,0.05)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
               }}
             >
               <FaUniversity size={40} color="var(--accent)" />
@@ -138,7 +137,8 @@ const AboutMe = () => {
                   style={{
                     color: "var(--accent)",
                     marginBottom: "0.4rem",
-                    fontSize: "1.25rem",
+                    fontSize: "clamp(1.05rem, 3.5vw, 1.25rem)",
+                    lineHeight: 1.35,
                   }}
                 >
                   B.Tech in Artificial Intelligence and Machine Learning
@@ -166,15 +166,13 @@ const AboutMe = () => {
                 boxShadow: "0 0 25px rgba(0,255,200,0.15)",
               }}
               transition={{ duration: 0.3 }}
+              className="about-edu-card"
               style={{
                 background: "rgba(255,255,255,0.05)",
                 borderRadius: "14px",
-                padding: "1.5rem 2rem",
+                padding: "clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 2rem)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 boxShadow: "0 0 15px rgba(0,255,200,0.05)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
               }}
             >
               <FaGraduationCap size={38} color="var(--accent)" />
@@ -183,7 +181,8 @@ const AboutMe = () => {
                   style={{
                     color: "var(--accent)",
                     marginBottom: "0.4rem",
-                    fontSize: "1.25rem",
+                    fontSize: "clamp(1.05rem, 3.5vw, 1.25rem)",
+                    lineHeight: 1.35,
                   }}
                 >
                   Diploma in Computer Engineering
@@ -210,15 +209,13 @@ const AboutMe = () => {
                 boxShadow: "0 0 25px rgba(0,255,200,0.15)",
               }}
               transition={{ duration: 0.3 }}
+              className="about-edu-card"
               style={{
                 background: "rgba(255,255,255,0.05)",
                 borderRadius: "14px",
-                padding: "1.5rem 2rem",
+                padding: "clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 2rem)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 boxShadow: "0 0 15px rgba(0,255,200,0.05)",
-                display: "flex",
-                alignItems: "center",
-                gap: "1.2rem",
               }}
             >
               <FaSchool size={36} color="var(--accent)" />
@@ -227,7 +224,8 @@ const AboutMe = () => {
                   style={{
                     color: "var(--accent)",
                     marginBottom: "0.4rem",
-                    fontSize: "1.25rem",
+                    fontSize: "clamp(1.05rem, 3.5vw, 1.25rem)",
+                    lineHeight: 1.35,
                   }}
                 >
                   Secondary Education (10th Grade)

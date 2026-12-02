@@ -121,7 +121,7 @@ export default function Projects() {
       transition={{ duration: 0.6 }}
       id="projects"
     >
-      <div className="card" style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 16, padding: 30 }}>
+      <div className="card" style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 16, padding: 'clamp(16px, 4vw, 30px)' }}>
         <motion.h2
           className="text-4xl font-semibold text-cyan-400 mb-2"
           initial={{ opacity: 0 }}
@@ -134,7 +134,7 @@ export default function Projects() {
           A collection of my major works — blending research, AI innovation.
         </p>
 
-        <div className="projects-grid" style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
+        <div className="projects-grid" style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))' }}>
           {PROJECTS.map((p, idx) => {
             const hasLive = p.live && p.live !== '#'
             const badge = p.status ? badgeColors(p.status) : null
@@ -219,7 +219,7 @@ export default function Projects() {
                   </div>
                 )}
 
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 10 }}>
                   <motion.a
                     href={p.code}
                     target="_blank"

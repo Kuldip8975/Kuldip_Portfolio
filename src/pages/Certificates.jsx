@@ -78,8 +78,8 @@ export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <section className="container" style={{ padding: "40px 0" }}>
-      <div className="card" style={{ background: "#111", borderRadius: 12, padding: 24 }}>
+    <section className="container" style={{ padding: "clamp(16px, 4vw, 40px) 0" }}>
+      <div className="card" style={{ background: "#111", borderRadius: 12, padding: "clamp(16px, 4vw, 24px)" }}>
         <h2 style={{ fontSize: "1.8rem", color: "#fff", marginBottom: 4 }}>Certificates 🏅</h2>
         <p className="lead" style={{ color: "#aaa" }}>
           Explore my certifications — technical & others.
@@ -114,7 +114,7 @@ export default function Certificates() {
           style={{
             marginTop: 28,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
             gap: 20,
           }}
         >

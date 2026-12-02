@@ -96,31 +96,40 @@ export default function Skills() {
     const stage = stageRef.current;
     if (!stage) return;
     const circles = Array.from(stage.querySelectorAll(".skill-circle"));
-    const rect = stage.getBoundingClientRect();
+    // clientWidth/Height ignore the entry scale animation, unlike getBoundingClientRect
+    const stageW = stage.clientWidth;
+    const stageH = stage.clientHeight;
     const placed = [];
 
     const isOverlapping = (x, y, size) =>
       placed.some((p) => {
         const dx = p.x - x;
         const dy = p.y - y;
-        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + 40;
+        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + gap;
       });
+
+    // Spacing and drift scale with orb size so small (mobile) orbs don't pile up
+    const orbSize = circles[0]?.offsetWidth || 110;
+    const isSmall = stage.clientWidth < 600;
+    const gap = isSmall ? orbSize * 0.2 : Math.max(10, orbSize * 0.35);
+    const drift = orbSize * (isSmall ? 0.5 : 0.9);
 
     circles.forEach((circle) => {
       const size = circle.offsetWidth;
       let x, y, tries = 0;
       do {
-        x = Math.random() * (rect.width - size - 20);
-        y = Math.random() * (rect.height - size - 20);
+        // keep a drift-sized margin so floating orbs stay inside the stage
+        x = drift / 2 + Math.random() * Math.max(0, stageW - size - drift);
+        y = drift / 2 + Math.random() * Math.max(0, stageH - size - drift);
         tries++;
-      } while (isOverlapping(x, y, size) && tries < 150);
+      } while (isOverlapping(x, y, size) && tries < 300);
 
       placed.push({ x, y, size });
       circle.style.left = `${x}px`;
       circle.style.top = `${y}px`;
 
-      const dx = (Math.random() - 0.5) * 100;
-      const dy = (Math.random() - 0.5) * 100;
+      const dx = (Math.random() - 0.5) * drift;
+      const dy = (Math.random() - 0.5) * drift;
       circle.animate(
         [{ transform: "translate(0, 0)" }, { transform: `translate(${dx}px, ${dy}px)` }],
         {
@@ -157,8 +166,6 @@ export default function Skills() {
         whileInView={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2, ease: "easeOut" }}
         style={{
-          width: "100%",
-          height: "550px",
           borderRadius: "25px",
           background: "radial-gradient(circle at 50% 50%, #0a0a0a, #101010)",
           overflow: "hidden",
@@ -179,8 +186,6 @@ export default function Skills() {
               background: "rgba(0,255,255,0.12)",
             }}
             style={{
-              width: "110px",
-              height: "110px",
               borderRadius: "50%",
               position: "absolute",
               display: "flex",
@@ -198,11 +203,7 @@ export default function Skills() {
               src={s.logo}
               alt={s.name}
               style={{
-                width: "50px",
-                height: "50px",
-                objectFit: "contain",
                 filter: "drop-shadow(0 0 8px rgba(0,255,255,0.4)) brightness(1.2)",
-                marginBottom: "5px",
               }}
               whileHover={{
                 filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)",
@@ -213,7 +214,6 @@ export default function Skills() {
             <span
               style={{
                 color: "rgba(180,255,255,0.9)",
-                fontSize: "13px",
                 fontWeight: 500,
                 letterSpacing: "0.3px",
               }}
