@@ -11,7 +11,7 @@ Personal portfolio of **Kuldip Mahale**, a Full Stack AI Engineer building end-t
 
 | Project | What it is | Stack | Links |
 | --- | --- | --- | --- |
-| **HCPilot AI** | AI-powered CRM for pharma sales reps — multi-agent LLM system (LangGraph, 7 tools), scoped RAG, MCP server | React, Redux, FastAPI, PostgreSQL, LangGraph, Groq, MCP, Docker, AWS | [Live](https://hcpilot-frontend.pages.dev/) · [Code](https://github.com/Kuldip8975/naukri-crm-hcp) |
+| **HCPilot AI** | AI-powered CRM for pharma sales reps — multi-agent LLM system (LangGraph, 7 tools), scoped RAG, MCP server | React, Redux, FastAPI, PostgreSQL, LangGraph, Groq, MCP, Docker, AWS | [Live](https://hcpilot-frontend.pages.dev/) · [Code](https://github.com/Kuldip8975/HCPilot-AI) |
 | **FoundryOS AI** | Manufacturing intelligence & workflow automation — KPI dashboard, AI shift reports, human-approved AI agent | React, Vite, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Gemini | [Live](https://foundryos-egf.pages.dev/) · [Code](https://github.com/Kuldip8975/foundryos-ai) |
 | **QNIX** | Enterprise AI research agent — RAG with FAISS, evidence-grounded, source-cited conclusions | React, FastAPI, PostgreSQL, FAISS, Gemini, Groq, AWS | [Live](https://f8043484.qnix.pages.dev/) · [Code](https://github.com/Kuldip8975/Qnix) |
 

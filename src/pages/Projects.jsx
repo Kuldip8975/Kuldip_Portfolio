@@ -17,7 +17,7 @@ const FEATURED = [
       'Deployed on AWS EC2/RDS (Docker, nginx, Let’s Encrypt) with Cloudflare Pages and GitHub Actions CI.',
     ],
     live: 'https://hcpilot-frontend.pages.dev/',
-    code: 'https://github.com/Kuldip8975/naukri-crm-hcp',
+    code: 'https://github.com/Kuldip8975/HCPilot-AI',
   },
   {
     title: '🏭 FoundryOS AI — Manufacturing Intelligence & Workflow Automation Platform',
@@ -53,6 +53,7 @@ const FEATURED = [
 const MORE = [
   {
     title: '🎓 NextPlace — Placement Management System',
+    ss: '/nextplace.png',
     desc: 'Full-stack placement platform with role-based access (Students, Recruiters, TPO, Admin), OTP verification, a recruitment pipeline and real-time notifications via Socket.IO.',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'JWT'],
     live: 'https://rcpitcell.pages.dev/login',
@@ -60,6 +61,7 @@ const MORE = [
   },
   {
     title: '🌾 AgrisetAI — AI-Powered Smart Agriculture Platform',
+    ss: '/mentalhealth1.jpg',
     desc: 'Equipment marketplace with CNN-based crop diagnostics, Razorpay payments, wallet analytics and real-time market prices.',
     tech: ['Flask', 'MySQL', 'TensorFlow/Keras', 'Razorpay'],
     live: 'https://shetimitra-frontend.vercel.app/',
@@ -67,6 +69,7 @@ const MORE = [
   },
   {
     title: '🌍 AI-EnviroScan India (Infosys Springboard)',
+    ss: '/ISL.png',
     desc: 'ML pollution-source classifier (XGBoost, Random Forest — 90% F1) with live API ingestion and Streamlit deployment.',
     tech: ['Python', 'XGBoost', 'Streamlit'],
     live: 'https://enviroscanai.streamlit.app/',
@@ -74,6 +77,7 @@ const MORE = [
   },
   {
     title: '🧠 AbhyasX — Smart Learning Ecosystem',
+    ss: '/mentalhealth.jpg',
     desc: 'Learning platform for engineering students with free and paid study material, auth and payments.',
     tech: ['Next.js', 'Supabase', 'Clerk', 'Razorpay'],
     live: 'https://abhyasx-9zx6.onrender.com/courses',
@@ -81,6 +85,7 @@ const MORE = [
   },
   {
     title: '🛡️ SecureX — AI-Powered Document Verification',
+    ss: '/portfolio.jpg',
     desc: 'Document forgery detection and automated verification using OCR and image processing.',
     tech: ['Next.js', 'FastAPI', 'Python', 'easyOCR', 'MongoDB'],
     live: '#',
@@ -214,6 +219,11 @@ export default function Projects() {
                 borderRadius: 12, padding: 16,
               }}
             >
+              <img
+                src={p.ss}
+                alt={p.title}
+                style={{ width: '100%', height: 170, objectFit: 'cover', borderRadius: 10, marginBottom: 12 }}
+              />
               <h4 style={{ fontSize: 16, color: '#e5e5e5', margin: '0 0 6px', lineHeight: 1.35 }}>{p.title}</h4>
               <p style={{ fontSize: 13.5, color: '#aaa', margin: '0 0 10px', lineHeight: 1.55 }}>{p.desc}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
