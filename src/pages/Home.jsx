@@ -11,8 +11,6 @@ import githubLogo from '../../public/github.png'
 import linkedinLogo from '../../public/linkedin.png'
 import gmailLogo from '../../public/gmail.png'
 import whatsappLogo from '../../public/whatsapp.png'
-import instagramLogo from '../../public/insta.png'
-import facebookLogo from '../../public/facebook.png'
 
 export default function Home() {
   const [visitorCount, setVisitorCount] = useState(null)
@@ -27,11 +25,11 @@ export default function Home() {
   }, [])
 
   const professions = [
-    'AIML Student',
-    'Aspiring Data Scientist',
-    'Machine Learning',
-    'AI Projects',
-    'Developer'
+    'AI Agents',
+    'RAG Pipelines',
+    'LLM Applications',
+    'FastAPI + React',
+    'AWS & Docker'
   ]
 
   const quickLinks = [
@@ -39,8 +37,6 @@ export default function Home() {
     { img: linkedinLogo, title: 'LinkedIn', link: 'https://www.linkedin.com/in/kuldip-mahale-ab3a45240/?originalSubdomain=in' },
     { img: gmailLogo, title: 'Email', link: 'mailto:kuldipmahale2001@gmail.com' },
     { img: whatsappLogo, title: 'WhatsApp', link: 'https://wa.me/+919890371852' },
-    { img: instagramLogo, title: 'Instagram', link: 'https://www.instagram.com/accounts/login/?hl=en' },
-    { img: facebookLogo, title: 'Facebook', link: 'https://www.facebook.com/' },
   ]
 
   return (
@@ -107,7 +103,7 @@ export default function Home() {
 
           {/* Typing Animated Text */}
           <p className="typing-effect">
-            AIML Student | Tech Student | Aspiring Data Scientist
+            Full Stack AI Engineer
           </p>
 
           {/* Profession Tags */}
@@ -128,7 +124,7 @@ export default function Home() {
           <motion.div className="info-cards">
             {[
               { label: '📍 Location', value: 'Shirpur, Maharashtra, India' },
-              { label: '💼 Focus Areas', value: 'AI/ML, Data Science, Projects, Problem Solving' },
+              { label: '💼 I Build', value: 'End-to-end LLM apps: agents, RAG, APIs, UI & cloud' },
               { label: '📧 Contact', value: 'kuldipmahale2001@gmail.com' },
             ].map((info, i) => (
               <motion.div

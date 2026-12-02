@@ -91,7 +91,8 @@ img { max-width: 100%; }
 }
 
 /* ---------------- Home ---------------- */
-.info-card p { overflow-wrap: anywhere; }
+.info-card { padding: 1.5rem 1rem; }
+.info-card p { overflow-wrap: anywhere; font-size: 0.95rem; }
 
 @media (max-width: 768px) {
   /* The typing animation needs one long unbroken line — let it wrap instead */

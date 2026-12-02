@@ -4,22 +4,19 @@ import { motion } from "framer-motion";
 const experiences = [
   {
     date: "May 2026 – Aug 2026",
-    role: "AI & Cybersecurity Engineering Intern",
+    role: "AI Intern",
     company: "Astraeus Next Gen Pvt. Ltd. — Remote",
-    icon: "🛡️",
+    icon: "🧠",
     points: [
-      "Contributed to the design, modification, and execution of autonomous AI systems as part of a cross-functional engineering team.",
-      "Assisted in cybersecurity engineering tasks including system security, threat analysis, and spyware detection.",
-      "Participated in full-stack development, building and integrating secure web-based systems for AI and security-focused applications.",
-      "Supported testing, debugging, and performance optimization of AI-driven and security-focused applications.",
-      "Collaborated with cross-functional teams to deliver scalable, secure system integration.",
-      "Documented technical workflows and system architecture to support development and deployment processes."
+      "Integrated LLM-based conversational AI (OpenAI, Claude APIs) into a production security platform — handled prompt design, response parsing, and API orchestration.",
+      "Automated system startup/scanning with Python; contributed to full-stack development of secure web systems, integrating AI with backend infrastructure.",
+      "Performed testing, debugging, and performance optimization across AI-driven and security-focused modules."
     ]
   },
   {
     date: "Sept 2025 – Nov 2025",
     role: "AI/ML Intern",
-    company: "Infosys Springboard",
+    company: "Infosys Springboard — Remote",
     icon: "🤖",
     points: [
       "Built an end-to-end pollution classification system with a 10-member Agile cohort, training XGBoost and Random Forest models to 90% F1-score with GridSearchCV tuning.",
@@ -30,7 +27,7 @@ const experiences = [
   {
     date: "Jun 2023 – Aug 2023",
     role: "Web Developer Intern",
-    company: "anAccord Web World Pvt. Ltd.",
+    company: "anAccord Web World Pvt. Ltd. — On-site",
     icon: "💻",
     points: [
       "Developed responsive UI components using HTML5, CSS3, JavaScript, and React.js for production web applications.",

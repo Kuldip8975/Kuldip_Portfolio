@@ -1,82 +1,48 @@
-# 💻 Kuldip Mahale — Portfolio Website
-Welcome to my personal portfolio website built with **React.js**, **Framer Motion**, and **modern UI design** principles.
-It showcases my work, projects, skills, and journey as a developer passionate about **AI, ML, and Web Technologies**.
+# Kuldip Mahale — Full Stack AI Engineer
 
+Personal portfolio of **Kuldip Mahale**, a Full Stack AI Engineer building end-to-end LLM applications:
+**AI agents, RAG pipelines, FastAPI backends, React frontends, and AWS/Docker deployments.**
 
-
-<!-- 🖼️ **Screenshots**
-<img width="1902" height="994" alt="Screenshot 2025-11-03 232447" src="https://github.com/user-attachments/assets/6f78ceb0-363c-41e8-9eb9-a26fa814e8ac" />
-<img width="1894" height="992" alt="image" src="https://github.com/user-attachments/assets/8a6eeff0-3ebc-446c-a1ac-5f1a02279ac8" />
-<img width="1903" height="1044" alt="Screenshot 2025-11-04 153204" src="https://github.com/user-attachments/assets/355b1c4c-83e6-4465-9081-bff34bb3ad3b" />
---- -->
-
-## 🚀 Features
-
-* 🎨 **Modern UI/UX** with black-based aesthetic theme
-* ⚡ Smooth **Framer Motion** animations
-* 💼 **Projects, Resume, and Contact sections**
-* 🧠 Tech-focused portfolio highlighting AI/ML projects
-* 📨 Functional contact form powered by **EmailJS**
-* 🧩 Responsive design for all screen sizes
+📄 [Download Resume](public/Kuldip_Mahale_AI_Engineer_Resume.pdf)
 
 ---
 
-## 🛠️ Tech Stack
+## 🚀 Featured Projects
 
-| Category            | Tools / Libraries                        |
-| ------------------- | ---------------------------------------- |
-| **Frontend**        | React.js, HTML5, CSS3, JavaScript (ES6+) |
-| **Styling**         | Tailwind CSS / Custom CSS                |
-| **Animation**       | Framer Motion                            |
-| **Contact Form**    | EmailJS                                  |
-| **Version Control** | Git & GitHub                             |
-| **Deployment**      | Vercel / Netlify                         |
+| Project | What it is | Stack | Links |
+| --- | --- | --- | --- |
+| **HCPilot AI** | AI-powered CRM for pharma sales reps — multi-agent LLM system (LangGraph, 7 tools), scoped RAG, MCP server | React, Redux, FastAPI, PostgreSQL, LangGraph, Groq, MCP, Docker, AWS | [Live](https://hcpilot-frontend.pages.dev/) · [Code](https://github.com/Kuldip8975/naukri-crm-hcp) |
+| **FoundryOS AI** | Manufacturing intelligence & workflow automation — KPI dashboard, AI shift reports, human-approved AI agent | React, Vite, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Gemini | [Live](https://foundryos-egf.pages.dev/) · [Code](https://github.com/Kuldip8975/foundryos-ai) |
+| **QNIX** | Enterprise AI research agent — RAG with FAISS, evidence-grounded, source-cited conclusions | React, FastAPI, PostgreSQL, FAISS, Gemini, Groq, AWS | [Live](https://f8043484.qnix.pages.dev/) · [Code](https://github.com/Kuldip8975/Qnix) |
 
 ---
 
-## ⚙️ Setup Instructions
+## 🧠 Skills
 
-To run this project locally:
+- **Generative AI & LLMs:** LLM Integration, Prompt Engineering, Anthropic Claude API, Groq, OpenAI API
+- **RAG & AI Agents:** RAG Pipelines, FAISS, LangGraph, Multi-Agent Systems, Tool-Calling Agents, MCP
+- **Backend:** Python, FastAPI, REST APIs, SQLAlchemy, Alembic, PostgreSQL, MySQL, MongoDB, Supabase
+- **Frontend:** React.js, Redux, Vite, JavaScript, HTML5, CSS3
+- **Cloud & Deployment:** AWS (EC2, RDS, Elastic Beanstalk), Docker, GitHub Actions, Cloudflare Workers
+
+---
+
+## 🛠️ This Website
+
+Built with **React + Vite**, **Framer Motion**, custom CSS (fully mobile responsive), **EmailJS** for the
+contact form and **Firebase** for the live visitor counter.
 
 ```bash
-# 1️⃣ Clone the repository
-git clone https://github.com/Kuldip8975/Kuldip_Portfoloi.git
-
-# 2️⃣ Navigate to project directory
-cd Kuldip_Mahale
-
-# 3️⃣ Install dependencies
+git clone https://github.com/Kuldip8975/Kuldip_Portfolio.git
+cd Kuldip_Portfolio
 npm install
-
-# 4️⃣ Run development server
-npm start or npm run dev
+npm run dev        # http://localhost:5173
 ```
-
-Now open [http://localhost:3000](http://localhost:3000) in your browser 🚀
 
 ---
 
 ## 📬 Contact
 
-If you’d like to collaborate or just say hi 👋, feel free to reach out!
-
-* 📧 **Email:** [kuldipmahale2001@gmail.com](mailto:kunjd2803@gmail.com)
-* 💼 **LinkedIn:** [https://www.linkedin.com/in/kuldip-mahale-ab3a45240/?originalSubdomain=in](https://www.linkedin.com/in/kuldip-mahale-ab3a45240/?originalSubdomain=in)
-
----
-
-## 🌟 Deployment
-
-Deployed seamlessly on **Vercel** for continuous integration and fast CDN delivery.
-Every push to the `main` branch triggers an automatic rebuild and deployment.
-
----
-
-### 🏁 License
-
-This project is open source and available under the [MIT License](LICENSE).
-Feel free to fork, use, and build upon it ⭐
-
----
-
-> *“Showcasing my work and passion through technology 💻”*
+- 📧 **Email:** [kuldipmahale2001@gmail.com](mailto:kuldipmahale2001@gmail.com)
+- 💼 **LinkedIn:** [kuldip-mahale](https://www.linkedin.com/in/kuldip-mahale-ab3a45240/)
+- 💻 **GitHub:** [Kuldip8975](https://github.com/Kuldip8975)

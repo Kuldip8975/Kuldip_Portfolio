@@ -1,6 +1,60 @@
 import React from "react";
 import { motion } from "framer-motion";
 
+const RESUME_PDF = "/Kuldip_Mahale_AI_Engineer_Resume.pdf";
+
+const EXPERIENCE = [
+  {
+    role: "AI Intern",
+    company: "Astraeus Next Gen Pvt. Ltd. (Remote)",
+    date: "May 2026 – Aug 2026",
+    text: "Integrated LLM-based conversational AI (OpenAI, Claude APIs) into a production security platform — prompt design, response parsing and API orchestration — and contributed to full-stack development of secure web systems.",
+  },
+  {
+    role: "AI/ML Intern",
+    company: "Infosys Springboard (Remote)",
+    date: "Sept 2025 – Nov 2025",
+    text: "Built an end-to-end pollution classification system (XGBoost & Random Forest, 90% F1-score) with live API ingestion and Streamlit deployment, as part of a 10-member Agile cohort.",
+  },
+  {
+    role: "Web Developer Intern",
+    company: "anAccord Web World Pvt. Ltd. (On-site)",
+    date: "Jun 2023 – Aug 2023",
+    text: "Developed responsive UI components with HTML5, CSS3, JavaScript and React.js, and integrated REST APIs connecting frontend modules to backend services.",
+  },
+];
+
+const PROJECTS = [
+  "HCPilot AI — AI-Powered CRM for Pharma Sales Reps (React, FastAPI, PostgreSQL, LangGraph, MCP, AWS)",
+  "FoundryOS AI — Manufacturing Intelligence & Workflow Automation Platform (React, FastAPI, PostgreSQL, Gemini)",
+  "QNIX — Enterprise AI Research & Discovery Agent (React, FastAPI, FAISS, RAG, Groq, AWS)",
+];
+
+const SKILL_GROUPS = [
+  ["Generative AI & LLMs", "LLM Integration, Prompt Engineering, Anthropic Claude API, Groq, OpenAI API, Model Orchestration"],
+  ["RAG & AI Agents", "RAG Pipelines, FAISS, LangGraph, Multi-Agent Systems, Tool-Calling Agents, MCP, Gemini Embedding 001"],
+  ["Machine Learning", "Scikit-learn, XGBoost, Random Forest, Model Evaluation, Feature Engineering, NLP"],
+  ["Programming & Frameworks", "Python (OOP), JavaScript, SQL, FastAPI, Django, React.js, Streamlit"],
+  ["Backend, APIs & Databases", "REST APIs, SQLAlchemy, Alembic, PostgreSQL, MySQL, MongoDB, Supabase"],
+  ["Frontend", "React.js, Redux, Vite, JavaScript, HTML5, CSS3"],
+  ["Cloud & Deployment", "AWS (EC2, RDS, Elastic Beanstalk), Docker, CI/CD (GitHub Actions), Cloudflare Workers"],
+  ["Tools & Platforms", "Git, GitHub, GitHub Copilot, Codex, VS Code, Pandas, NumPy, Matplotlib"],
+];
+
+const section = {
+  marginTop: 32,
+  border: "1px solid rgba(255,255,255,0.1)",
+  borderRadius: 12,
+  padding: "clamp(14px, 4vw, 20px) clamp(14px, 4vw, 24px)",
+  background: "rgba(255,255,255,0.03)",
+};
+const heading = { fontSize: 20, color: "#00b4ff", margin: "0 0 12px" };
+const fade = (delay) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay },
+});
+
 export default function Resume() {
   return (
     <section className="container" style={{ padding: "clamp(16px, 5vw, 60px) 0" }}>
@@ -17,284 +71,112 @@ export default function Resume() {
           boxShadow: "0 0 25px rgba(0, 153, 255, 0.1)",
         }}
       >
-        <motion.h2
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          style={{ fontSize: 28, color: "#00b4ff", marginBottom: 12 }}
-        >
-          📄 Resume
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          style={{ color: "#aaa", marginBottom: 25 }}
-        >
-          A quick glance at my journey.
-        </motion.p>
-
-        {/* Profile Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            flexWrap: "wrap",
-            gap: 20,
-            background: "rgba(255,255,255,0.03)",
-            padding: "clamp(14px, 4vw, 24px) clamp(12px, 4vw, 20px)",
-            borderRadius: 12,
-          }}
-        >
-          <div>
-            <h3 style={{ fontSize: 24, color: "#00b4ff", marginBottom: 4 }}>
-              👨‍💻 KULDIP K. MAHALE
-            </h3>
-            <p style={{ marginTop: 10, fontSize: 15, color: "#ccc" }}>
-              AI/ML Engineer | B.Tech — AI & Machine Learning, RCPIT
-            </p>
-            <p style={{ margin: "4px 0", fontSize: 14, color: "#aaa" }}>
-              📍 Shirpur, Dhule, Maharashtra
-            </p>
-            <p style={{ margin: "4px 0", fontSize: 14, color: "#aaa" }}>
-              ✉️ kuldipmahale2001@gmail.com | 📞 +91 9890371852
-            </p>
-          </div>
-
-          <motion.div
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+          <h2 style={{ fontSize: 28, color: "#00b4ff", margin: 0 }}>📄 Resume</h2>
+          <motion.a
+            href={RESUME_PDF}
+            download
             whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             style={{
-              background: "linear-gradient(135deg, #00b4ff44, #0b0b0b)",
-              borderRadius: 12,
-              padding: "14px 20px",
-              border: "1px solid rgba(255,255,255,0.1)",
-              maxWidth: 560,
-              fontSize: 14,
-              lineHeight: 1.6,
+              background: "linear-gradient(90deg,#00b4ff,#00ffe0)",
+              color: "#000",
+              padding: "10px 22px",
+              borderRadius: 8,
+              textDecoration: "none",
+              fontWeight: 600,
             }}
           >
-            <strong style={{ color: "#00b4ff" }}>Professional Summary:</strong>
-            <p style={{ marginTop: 6, color: "#ccc" }}>
-              I'm an AI/ML Engineer with hands-on experience building machine learning
-              pipelines, AI-driven backend systems, and intelligent web applications.
-              Skilled in Python, Generative AI, backend engineering, and scalable software
-              development, with a strong focus on solving real-world problems. Currently
-              pursuing a B.Tech in Artificial Intelligence & Machine Learning at R.C. Patel
-              Institute of Technology (CGPA: 8.24), after completing a Diploma in Computer
-              Engineering with 86.71%.
-            </p>
-          </motion.div>
+            ⬇️ Download Resume
+          </motion.a>
+        </div>
+
+        {/* Profile + Summary */}
+        <motion.div {...fade(0.3)} style={{ ...section, marginTop: 24 }}>
+          <h3 style={{ fontSize: 24, color: "#00b4ff", margin: "0 0 4px" }}>Kuldip K Mahale</h3>
+          <p style={{ margin: "0 0 10px", fontSize: 16, color: "#e5e5e5", fontWeight: 600 }}>
+            AI Engineer · Full Stack AI Engineer
+          </p>
+          <p style={{ margin: "0 0 14px", fontSize: 14, color: "#aaa", overflowWrap: "anywhere" }}>
+            ✉️ kuldipmahale2001@gmail.com &nbsp;|&nbsp; 📞 +91 9890371852
+          </p>
+          <p style={{ margin: 0, color: "#ccc", fontSize: 15, lineHeight: 1.7 }}>
+            AI Engineer and Full Stack AI Engineer building end-to-end LLM applications: AI agents,
+            RAG pipelines, scalable backends, modern frontends, and cloud deployments. Integrated LLMs
+            into production as an AI Intern, and as a freelancer built full-stack apps, smart lead
+            management and CRM automation for businesses, and AI workflow automations for social and
+            messaging platforms.
+          </p>
         </motion.div>
 
-        {/* Education Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          style={{
-            marginTop: 40,
-            border: "1px solid rgba(255,255,255,0.1)",
-            borderRadius: 12,
-            padding: "clamp(14px, 4vw, 20px) clamp(14px, 4vw, 24px)",
-            background: "rgba(255,255,255,0.03)",
-          }}
-        >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>
-            🎓 Education
-          </h4>
-          <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
-            <li>
-              <strong>B.Tech in Artificial Intelligence & Machine Learning</strong> — R.C.
-              Patel Institute of Technology, Shirpur, 2024–2027 <br />
-              <span style={{ color: "#aaa" }}>CGPA: 8.24</span>
-            </li>
-            <li style={{ marginTop: 8 }}>
-              <strong>Diploma – Computer Engineering</strong> — R.C. Patel Polytechnic,
-              Shirpur, 2021–2023 <br />
-              <span style={{ color: "#aaa" }}>Percentage: 86.71%</span>
-            </li>
-            <li style={{ marginTop: 8 }}>
-              <strong>10th Board — EMVS High School</strong> (Maharashtra Board, 2021) <br />
-              <span style={{ color: "#aaa" }}>Percentage: 84%</span>
-            </li>
-          </ul>
-        </motion.div>
-
-        {/* Work Experience */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7 }}
-          style={{
-            marginTop: 40,
-            border: "1px solid rgba(255,255,255,0.1)",
-            borderRadius: 12,
-            padding: "clamp(14px, 4vw, 20px) clamp(14px, 4vw, 24px)",
-            background: "rgba(255,255,255,0.03)",
-          }}
-        >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>
-            💻 Work Experience
-          </h4>
-          <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
-            <li>
-              <strong>🛡️ AI & Cybersecurity Engineering Intern</strong> — Astraeus Next Gen
-              Pvt. Ltd. (Remote) <br />
-              <span style={{ color: "#aaa" }}>May 2026 – Aug 2026</span>
-              <p style={{ margin: "6px 0 0", fontSize: 14, color: "#ccc" }}>
-                Contributed to autonomous AI systems, cybersecurity engineering (threat
-                analysis, spyware detection), and full-stack integration of secure
-                AI-focused web applications.
-              </p>
-            </li>
-            <li style={{ marginTop: 16 }}>
-              <strong>🤖 AI/ML Intern</strong> — Infosys Springboard <br />
-              <span style={{ color: "#aaa" }}>Sept 2025 – Nov 2025</span>
-              <p style={{ margin: "6px 0 0", fontSize: 14, color: "#ccc" }}>
-                Built an end-to-end pollution classification system (XGBoost & Random
-                Forest, 90% F1-score) with live API ingestion and Streamlit deployment, as
-                part of a 10-member Agile cohort.
-              </p>
-            </li>
-            <li style={{ marginTop: 16 }}>
-              <strong>🌐 Web Developer Intern</strong> — anAccord Web World Pvt. Ltd. <br />
-              <span style={{ color: "#aaa" }}>Jun 2023 – Aug 2023</span>
-              <p style={{ margin: "6px 0 0", fontSize: 14, color: "#ccc" }}>
-                Developed responsive UI components with HTML5, CSS3, JavaScript, and
-                React.js, and integrated REST APIs connecting frontend to backend services.
-              </p>
-            </li>
+        {/* Experience */}
+        <motion.div {...fade(0.45)} style={section}>
+          <h4 style={heading}>💻 Work Experience</h4>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.7 }}>
+            {EXPERIENCE.map((e, i) => (
+              <li key={e.role} style={{ marginTop: i ? 16 : 0 }}>
+                <strong>{e.role}</strong> — {e.company}
+                <br />
+                <span style={{ color: "#aaa" }}>{e.date}</span>
+                <p style={{ margin: "6px 0 0", fontSize: 14, color: "#ccc" }}>{e.text}</p>
+              </li>
+            ))}
           </ul>
         </motion.div>
 
         {/* Projects */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          style={{ marginTop: 40 }}
-        >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>💼 Projects</h4>
-          <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
-            <li>1️⃣ AI-First CRM – HCP Module (React, FastAPI, PostgreSQL, LangGraph, Groq)</li>
-            <li>2️⃣ CleanD AI – Automated Dataset Profiler & Preprocessor</li>
-            <li>3️⃣ EnviroScan – AI-Powered Pollution Source Classifier</li>
-            <li>4️⃣ TechCareX – Doctor Appointment System</li>
-            <li>5️⃣ SecureX – AI Powered Document Verification System</li>
-            <li>6️⃣ AbhyasX – Smart Learning Ecosystem</li>
-            <li>7️⃣ Sales Dashboard in Excel</li>
+        <motion.div {...fade(0.55)} style={section}>
+          <h4 style={heading}>🚀 Projects</h4>
+          <ul style={{ padding: "0 0 0 18px", margin: 0, lineHeight: 1.8, color: "#ccc" }}>
+            {PROJECTS.map((p) => <li key={p}>{p}</li>)}
           </ul>
         </motion.div>
 
         {/* Skills */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1 }}
-          style={{ marginTop: 40 }}
-        >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>⚙️ Skills</h4>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            {[
-              "Python",
-              "JavaScript",
-              "SQL",
-              "C",
-              "Java",
-              "React.js",
-              "Redux Toolkit",
-              "Next.js",
-              "HTML5",
-              "CSS3",
-              "FastAPI",
-              "REST APIs",
-              "LangGraph",
-              "Generative AI",
-              "NLP",
-              "Computer Vision",
-              "OpenCV",
-              "YOLO",
-              "Scikit-learn",
-              "Pandas",
-              "NumPy",
-              "TensorFlow",
-              "PyTorch",
-              "XGBoost",
-              "Random Forest",
-              "Data Analysis",
-              "Streamlit",
-              "PostgreSQL",
-              "MySQL",
-              "MongoDB",
-              "Supabase",
-              "Git",
-              "GitHub",
-              "Power BI",
-              "Excel",
-            ].map((skill) => (
-              <motion.span
-                key={skill}
-                whileHover={{ scale: 1.1, backgroundColor: "rgba(0,180,255,0.3)" }}
-                style={{
-                  background: "rgba(255,255,255,0.05)",
-                  padding: "6px 12px",
-                  borderRadius: 8,
-                  fontSize: 13,
-                  color: "#ccc",
-                }}
-              >
-                {skill}
-              </motion.span>
+        <motion.div {...fade(0.65)} style={section}>
+          <h4 style={heading}>⚙️ Technical Skills</h4>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 14, lineHeight: 1.6 }}>
+            {SKILL_GROUPS.map(([group, items]) => (
+              <div key={group}>
+                <strong style={{ color: "#e5e5e5" }}>{group}:</strong>{" "}
+                <span style={{ color: "#bbb" }}>{items}</span>
+              </div>
             ))}
           </div>
         </motion.div>
 
-        {/* Certifications */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1 }}
-          style={{ marginTop: 40 }}
-        >
-          <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>
-            📜 Certifications
-          </h4>
+        {/* Education */}
+        <motion.div {...fade(0.75)} style={section}>
+          <h4 style={heading}>🎓 Education</h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
             <li>
-              🏅 Generative AI with Large Language Models — DeepLearning.AI & AWS
-              (Coursera)
+              <strong>B.Tech — Artificial Intelligence & Machine Learning</strong>, R.C. Patel
+              Institute of Technology, Shirpur <br />
+              <span style={{ color: "#aaa" }}>CGPA: 8.24 · 2024 – 2027</span>
             </li>
-            <li style={{ marginTop: 6 }}>
-              🏅 Microsoft Certified: Power BI Data Analyst Associate — NASSCOM
+            <li style={{ marginTop: 8 }}>
+              <strong>Diploma — Computer Engineering</strong>, R.C. Patel Polytechnic, Shirpur <br />
+              <span style={{ color: "#aaa" }}>84.06% · 2021 – 2023</span>
             </li>
           </ul>
         </motion.div>
 
-        {/* Social Links */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4 }}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            gap: "12px 30px",
-            marginTop: 40,
-          }}
-        >
+        {/* Certifications */}
+        <motion.div {...fade(0.85)} style={section}>
+          <h4 style={heading}>📜 Certifications</h4>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
+            <li>🏅 Generative AI with Large Language Models — DeepLearning.AI & AWS (Coursera), July 2026</li>
+            <li style={{ marginTop: 6 }}>
+              🏅 Product Management with AI (AI Governance & Trust) — AI CERTs (Coursera), September 2026
+            </li>
+          </ul>
+        </motion.div>
+
+        {/* Links */}
+        <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "12px 30px", marginTop: 32 }}>
           {[
-            { name: "🏆 Codechef", link: "https://www.codechef.com/users/kuldip_962338" },
             { name: "💻 GitHub", link: "https://github.com/Kuldip8975" },
-            {
-              name: "💼 LinkedIn",
-              link: "https://www.linkedin.com/in/kuldip-mahale-ab3a45240/?originalSubdomain=in",
-            },
+            { name: "💼 LinkedIn", link: "https://www.linkedin.com/in/kuldip-mahale-ab3a45240/?originalSubdomain=in" },
           ].map((site) => (
             <motion.a
               key={site.name}
@@ -302,25 +184,17 @@ export default function Resume() {
               target="_blank"
               rel="noreferrer"
               whileHover={{ scale: 1.1, color: "#00b4ff" }}
-              style={{
-                color: "#ccc",
-                textDecoration: "none",
-                fontSize: 15,
-                fontWeight: 500,
-              }}
+              style={{ color: "#ccc", textDecoration: "none", fontSize: 15, fontWeight: 500 }}
             >
               {site.name}
             </motion.a>
           ))}
-        </motion.div>
+        </div>
 
         {/* PDF Viewer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
+        <div
           style={{
-            marginTop: 50,
+            marginTop: 32,
             borderRadius: 12,
             overflow: "hidden",
             border: "1px solid rgba(255,255,255,0.1)",
@@ -328,47 +202,20 @@ export default function Resume() {
           }}
         >
           <object
-            data="/kuldip_mahale.pdf"
+            data={RESUME_PDF}
             type="application/pdf"
             width="100%"
             height="650px"
             style={{ display: "block", maxHeight: "75vh" }}
           >
-            <p style={{ padding: "20px", color: "#4e3f3f" }}>
-              PDF preview not supported.{" "}
-              <a
-                href="/kuldip_mahale.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "#00b4ff", marginLeft: 6 }}
-              >
-                Click here to download.
+            <p style={{ padding: 20, color: "#aaa", margin: 0 }}>
+              PDF preview isn't supported on this device.{" "}
+              <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer" style={{ color: "#00b4ff" }}>
+                Open the resume
               </a>
             </p>
           </object>
-        </motion.div>
-
-        {/* Download Button */}
-        <motion.a
-          href="/kuldip_mahale.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          style={{
-            display: "inline-block",
-            marginTop: 20,
-            background: "linear-gradient(90deg,#00b4ff,#00ffe0)",
-            color: "#000",
-            padding: "10px 22px",
-            borderRadius: 8,
-            textDecoration: "none",
-            fontWeight: 600,
-            letterSpacing: 0.3,
-          }}
-        >
-          ⬇️ Download Resume
-        </motion.a>
+        </div>
       </motion.div>
     </section>
   );

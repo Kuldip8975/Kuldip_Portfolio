@@ -1,80 +1,44 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// ✅ Certificates data (added URLs for View button)
+// Certifications from the resume + internship certificates that back the Experience page.
+// Add an `img` path (in /public/certs) to show a preview and a View button.
 const CERTS = {
-  tech: [
+  certs: [
     {
-      title: "Internship Certificate",
-      org: "Anaccord Web World",
-      date: "2023",
-      img: "/certs/flipkart.jpg",
-      link: "/certs/flipkart.jpg",
+      title: "Generative AI with Large Language Models",
+      org: "DeepLearning.AI & AWS (Coursera)",
+      date: "July 2026",
     },
     {
-      title: "Infosys Springboard-AIML Intern",
+      title: "Product Management with AI (AI Governance & Trust)",
+      org: "AI CERTs (Coursera)",
+      date: "September 2026",
+    },
+  ],
+  internships: [
+    {
+      title: "AI/ML Intern",
       org: "Infosys Springboard",
       date: "2025",
       img: "/certs/infosys.jpg",
-      link: "/certs/infosys.jpg",
-      
     },
     {
-      title: "Data Analytics & Visualization Job",
-      org: "Accenture",
-      date: "2024",
-      img: "/certs/hack2skill.png",
-      link: "/certs/hack2skill.png",
-    },
-    {
-      title: "Data Analyst",
-      org: "Deloitte",
-      date: "2025",
-      img: "/certs/adira.png",
-      link: "/certs/adira.png",
-    },
-    {
-      title: "Enterepreneurship Essentials",
-      org: "NIESBUD",
+      title: "Web Developer Intern",
+      org: "anAccord Web World",
       date: "2023",
-      img: "/certs/NIESBUD.png",
-      link: "/certs/NIESBUD.png",
-    },
-    {
-      title: "1M1B Green Internship",
-      org: "1M1B",
-      date: "2025",
-      img: "/certs/1m1b.png",
-      link: "/certs/1m1b.png",
-    },
-  ],
-  other: [
-    {
-      title: "National Academy of Invetors",
-      org: "NAI",
-      date: "2025",
-      img: "/certs/codathon.png",
-      link: "/certs/codathon.png",
-    },
-    {
-      title: "Innovation to Patent Filing",
-      org: "Institition's Innovation Council",
-      date: "2025",
-      img: "/certs/bugbuzz.png",
-      link: "/certs/bugbuzz.png",
-    },
-    {
-      title: "Animeverse",
-      org: "RCPIT",
-      date: "2025",
-      img: "/certs/dataloom.png",
-      link: "/certs/dataloom.png",
+      img: "/certs/flipkart.jpg",
     },
   ],
 };
 
+const TABS = [
+  { id: "certs", label: "Certifications" },
+  { id: "internships", label: "Internships" },
+];
+
 export default function Certificates() {
-  const [tab, setTab] = useState("tech");
+  const [tab, setTab] = useState("certs");
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
@@ -82,12 +46,12 @@ export default function Certificates() {
       <div className="card" style={{ background: "#111", borderRadius: 12, padding: "clamp(16px, 4vw, 24px)" }}>
         <h2 style={{ fontSize: "1.8rem", color: "#fff", marginBottom: 4 }}>Certificates 🏅</h2>
         <p className="lead" style={{ color: "#aaa" }}>
-          Explore my certifications — technical & others.
+          Certifications in Generative AI and LLMs, plus my internship certificates.
         </p>
 
         {/* Tabs */}
         <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-          {["tech", "other"].map((t) => (
+          {TABS.map(({ id: t, label }) => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -103,7 +67,7 @@ export default function Certificates() {
                 transition: "0.3s",
               }}
             >
-              {t === "tech" ? "Tech" : "Others"}
+              {label}
             </button>
           ))}
         </div>
@@ -138,23 +102,40 @@ export default function Certificates() {
                   color: "#fff",
                 }}
               >
-                <img
-                  src={c.img}
-                  alt={c.title}
-                  style={{
-                    width: "100%",
-                    height: 160,
-                    borderRadius: 10,
-                    objectFit: "cover",
-                    marginBottom: 12,
-                  }}
-                />
+                {c.img ? (
+                  <img
+                    src={c.img}
+                    alt={c.title}
+                    style={{
+                      width: "100%",
+                      height: 160,
+                      borderRadius: 10,
+                      objectFit: "cover",
+                      marginBottom: 12,
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      height: 90,
+                      borderRadius: 10,
+                      marginBottom: 12,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: 40,
+                      background: "linear-gradient(135deg, rgba(0,123,255,0.25), rgba(0,255,224,0.08))",
+                    }}
+                  >
+                    🏅
+                  </div>
+                )}
                 <strong style={{ fontSize: 16 }}>{c.title}</strong>
                 <div className="muted" style={{ fontSize: 13, color: "#bbb" }}>
                   {c.org} • {c.date}
                 </div>
 
-                <div style={{ marginTop: 12 }}>
+                {c.img && <div style={{ marginTop: 12 }}>
                   <button
                     className="btn"
                     onClick={() => setSelectedCert(c)}
@@ -169,7 +150,7 @@ export default function Certificates() {
                   >
                     View
                   </button>
-                </div>
+                </div>}
               </motion.div>
             ))}
           </AnimatePresence>

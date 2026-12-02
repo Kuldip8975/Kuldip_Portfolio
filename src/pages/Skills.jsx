@@ -2,90 +2,67 @@ import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import "./Skills.css";
 
+const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
+const SI = "https://cdn.simpleicons.org/";
+
+// Orbs: the core Full Stack AI toolkit from the resume
+// white: true turns a dark logo white so it shows on the dark background
 const SKILLS = [
-  { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-  { name: "C", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" },
-  // { name: "C++", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" },
-  { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
-  { name: "HTML", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-  { name: "CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
-  { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-  { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-  { name: "MySQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
-  { name: "MongoDB", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
-  { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-  { name: "TensorFlow", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" },
-  { name: "PyTorch", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" },
-  { name: "OpenCV", logo: "https://upload.wikimedia.org/wikipedia/commons/3/32/OpenCV_Logo_with_text_svg_version.svg" },
-  { name: "Microsoft Excel", logo: "https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg" },
-  { name: "FastAPI", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
-  { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
-  // { name: "Redux", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" },
-  { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-  // { name: "SQLAlchemy", logo: "https://www.svgrepo.com/show/331290/sqlalchemy.svg" },
-  { name: "LangChain", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/langchain/langchain-original.svg" },
-  // { name: "Groq", logo: "https://groq.com/wp-content/uploads/2024/03/PBG-mark1-color.svg" },
-  // { name: "JWT", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jwt/jwt-original.svg" }
+  { name: "Python", logo: DEV + "python/python-original.svg" },
+  { name: "Claude API", logo: SI + "anthropic/ffffff" },
+  { name: "LangGraph", logo: SI + "langchain/ffffff" },
+  { name: "FastAPI", logo: DEV + "fastapi/fastapi-original.svg" },
+  { name: "React", logo: DEV + "react/react-original.svg" },
+  { name: "Redux", logo: DEV + "redux/redux-original.svg" },
+  { name: "Vite", logo: DEV + "vitejs/vitejs-original.svg" },
+  { name: "PostgreSQL", logo: DEV + "postgresql/postgresql-original.svg" },
+  { name: "SQLAlchemy", logo: DEV + "sqlalchemy/sqlalchemy-original.svg", white: true },
+  { name: "MongoDB", logo: DEV + "mongodb/mongodb-original.svg" },
+  { name: "Docker", logo: DEV + "docker/docker-original.svg" },
+  { name: "AWS", logo: DEV + "amazonwebservices/amazonwebservices-original.svg", white: true },
+  { name: "GitHub Actions", logo: DEV + "githubactions/githubactions-original.svg" },
+  { name: "Cloudflare", logo: DEV + "cloudflare/cloudflare-original.svg" },
+  { name: "Django", logo: DEV + "django/django-plain.svg", white: true },
+  { name: "Scikit-learn", logo: DEV + "scikitlearn/scikitlearn-original.svg" },
+  { name: "Pandas", logo: DEV + "pandas/pandas-original.svg", white: true },
+  { name: "Git", logo: DEV + "git/git-original.svg" },
 ];
 
+// Same groups as the Technical Skills section of the resume
 const ROWS = [
   [
     {
+      title: "Generative AI & LLMs",
+      items: ["LLM Integration", "Prompt Engineering", "Anthropic Claude API", "Groq", "OpenAI API", "Model Orchestration"],
+    },
+    {
+      title: "RAG & AI Agents",
+      items: ["RAG Pipelines", "FAISS", "LangGraph", "Multi-Agent Systems", "Tool-Calling Agents", "MCP", "Gemini Embedding 001"],
+    },
+    {
+      title: "Backend, APIs & Databases",
+      items: ["FastAPI", "REST APIs", "SQLAlchemy", "Alembic", "PostgreSQL", "MySQL", "MongoDB", "Supabase"],
+    },
+    {
+      title: "Frontend",
+      items: ["React.js", "Redux", "Vite", "JavaScript", "HTML5", "CSS3"],
+    },
+    {
+      title: "Cloud & Deployment",
+      items: ["AWS (EC2, RDS, Elastic Beanstalk)", "Docker", "CI/CD (GitHub Actions)", "Cloudflare Workers"],
+    },
+    {
       title: "Programming Languages",
-      items: ["Python", "C", , "Java"]
+      items: ["Python (OOP)", "JavaScript", "SQL"],
     },
-
     {
-      title: "Web Technologies",
-      items: ["HTML", "CSS", "JavaScript", "React", "Next.js"]
+      title: "Machine Learning",
+      items: ["Scikit-learn", "XGBoost", "Random Forest", "Model Evaluation", "Feature Engineering", "NLP"],
     },
-
     {
-      title: "Databases & Tools",
-      items: ["MySQL", "MongoDB", "Supabase", "Git", "GitHub", "Excel"]
+      title: "Tools & Platforms",
+      items: ["Git", "GitHub", "GitHub Copilot", "Codex", "VS Code", "Pandas", "NumPy", "Matplotlib", "Streamlit", "Django"],
     },
-
-    {
-      title: "Frameworks & Libraries",
-      items: [
-        "Scikit-learn",
-        "TensorFlow",
-        "PyTorch",
-        "Pandas",
-        "NumPy",
-        "OpenCV",
-        "GeoPandas",
-        "Streamlit"
-      ]
-    },
-
-    {
-      title: "Data Analytics & Visualization",
-      items: [
-        "Data Cleaning",
-        "EDA",
-        "Statistics",
-        "Excel Dashboards",
-        "Visualization"
-      ]
-    }
-
-  ],
-  [
-    // {
-    //   title: "Core Concepts",
-    //   items: [
-    //     "Data Structures & Algorithms",
-    //     "Machine Learning",
-    //     "Deep Learning",
-    //     "YOLO Object Detection",
-    //     "Explainable AI (XAI)",
-    //   ],
-    // },
-    // {
-    //   title: "Soft Skills",
-    //   items: ["Teamwork", "Problem Solving", "Creativity", "Adaptability", "Communication"],
-    // },
   ],
 ];
 
@@ -154,7 +131,7 @@ export default function Skills() {
         <h2 className="text-5xl text-cyan-400 font-semibold mb-3">My Skills</h2>
         <div className="w-28 h-[2px] bg-cyan-400 mx-auto mb-6"></div>
         <p className="text-gray-400 text-lg max-w-xl mx-auto">
-          ✨ Technical expertise blended with creativity — explore my core competencies below.
+          The full stack I use to build AI products — from LLM agents and RAG to APIs, UI and cloud.
         </p>
       </motion.div>
 
@@ -203,10 +180,14 @@ export default function Skills() {
               src={s.logo}
               alt={s.name}
               style={{
-                filter: "drop-shadow(0 0 8px rgba(0,255,255,0.4)) brightness(1.2)",
+                filter: s.white
+                  ? "brightness(0) invert(1) drop-shadow(0 0 8px rgba(0,255,255,0.4))"
+                  : "drop-shadow(0 0 8px rgba(0,255,255,0.4)) brightness(1.2)",
               }}
               whileHover={{
-                filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)",
+                filter: s.white
+                  ? "brightness(0) invert(1) drop-shadow(0 0 12px rgba(0,255,255,0.9))"
+                  : "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)",
                 rotate: [0, 6, -6, 0],
                 transition: { duration: 0.5 },
               }}
